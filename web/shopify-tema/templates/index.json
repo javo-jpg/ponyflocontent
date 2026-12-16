@@ -1,0 +1,21 @@
+{
+  "layout": "pf-inmersiva",
+  "sections": {
+    "main": {
+      "type": "pf-inmersiva",
+      "settings": {
+        "product_tour": "gorra-tour-blanca",
+        "product_running": "the-running-cap",
+        "product_sunblocker": "sombrero-negro-sunblocker",
+        "product_layla": "sun-cap-wide",
+        "product_vintage": "tour-vintage",
+        "product_bucket": "bucket-hat-vintage-azul",
+        "product_emilia": "gorra-vintage-emilia",
+        "product_piper": "hobie"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

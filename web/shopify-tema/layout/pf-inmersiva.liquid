@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#191d1b">
+{%- if template.name == 'index' -%}
+<title>Ponyflo México | Gorras para mujer, hechas para tu ponytail</title>
+<meta name="description" content="Gorras para mujer con apertura para ponytail y chongo. Envío gratis, siempre. Descubre los bestsellers de Ponyflo México, encuentra tu fit y arma gorras para tu equipo o despedida.">
+{%- else -%}
+<title>{{ page_title }} | {{ shop.name }}</title>
+{%- if page_description -%}<meta name="description" content="{{ page_description | escape }}">{%- endif -%}
+{%- endif %}
+<link rel="canonical" href="{{ canonical_url }}">
+<meta property="og:site_name" content="{{ shop.name }}">
+<meta property="og:url" content="{{ canonical_url }}">
+<meta property="og:title" content="Ponyflo México | Gorras para mujer">
+<meta property="og:type" content="website">
+{%- if settings.favicon != blank %}
+<link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64 }}">
+{%- endif %}
+{{ 'pf-inmersiva.css' | asset_url | stylesheet_tag }}
+{{ content_for_header }}
+</head>
+<body>
+{{ content_for_layout }}
+</body>
+</html>
