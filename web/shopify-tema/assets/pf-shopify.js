@@ -89,7 +89,7 @@
   ];
   function polish(root){
     (root.querySelectorAll ? root : document).querySelectorAll('.draft-note').forEach(function(n){
-      NOTES.forEach(function(r){ if (r[0].test(n.textContent)) n.textContent = r[1]; });
+      NOTES.forEach(function(r){ if (r[0].test(n.textContent) && n.textContent !== r[1]) n.textContent = r[1]; });
     });
     document.querySelectorAll('.swatch[data-swatch]:not([data-pf])').forEach(function(b){
       b.setAttribute('data-pf','1');
@@ -97,16 +97,10 @@
       if (v && !v.available){ b.classList.add('pf-sold'); b.title = (b.getAttribute('aria-label')||'') + ' · agotado'; b.setAttribute('aria-label',(b.getAttribute('aria-label')||'')+', agotado'); }
     });
     var detail = document.getElementById('product-detail');
-    if (detail && detail.childElementCount && !detail.querySelector('.pf-full-link')){
-      var p = getProduct(activeProduct);
-      var actions = detail.querySelector('[data-add-modal]');
-      if (p && p.url && actions){
-        var a = document.createElement('a'); a.className='text-link pf-full-link'; a.href=p.url; a.textContent='Ver ficha completa';
-        actions.parentNode.insertAdjacentElement('afterend', a);
-      }
+    if (detail && detail.childElementCount){
       var v = vOf(activeProduct, modalColor);
       var btn = detail.querySelector('[data-add-modal]');
-      if (btn && v){ btn.disabled = !v.available; btn.textContent = v.available ? 'Agregar a la bolsa' : 'Agotada en este color'; }
+      if (btn && v){ var t = v.available ? 'Agregar al carrito' : 'Agotada en este color'; if (btn.disabled === v.available) btn.disabled = !v.available; if (btn.textContent !== t) btn.textContent = t; }
     }
   }
   new MutationObserver(function(){ polish(document); }).observe(document.body,{childList:true,subtree:true});
