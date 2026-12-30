@@ -61,6 +61,32 @@ h1,h2,h3{line-height:1.08!important}[data-offline="true"] .product-full-link{dis
 /* v6: hero móvil sin tapar cara ni gorra; botón flotante más discreto */
 @media(max-width:520px){.hero{display:flex;flex-direction:column;justify-content:flex-end;min-height:100svh}.hero-copy{padding-top:0;padding-bottom:92px}.hero h1{font-size:50px;line-height:1.04;margin-bottom:14px}.hero .eyebrow{margin-bottom:12px}.hero-description{margin-bottom:18px}.hero .button-row{flex-direction:row;flex-wrap:wrap;gap:9px}.hero .button{min-height:44px;padding:12px 16px}.hero-media video{object-position:60% 15%}.hero-shade{background:linear-gradient(0deg,#0d1710eb 0%,#0d1710b8 40%,transparent 66%)}.floating-finder{transform:scale(.86);transform-origin:right bottom}}
 
+/* V7 · ajustes de Yayo */
+.hero .hero-tagline{font-family:var(--heading);font-size:clamp(26px,2.6vw,42px);line-height:1.05;letter-spacing:-.02em;color:#f7b8d5;margin:-6px 0 18px;font-style:normal;text-transform:none}
+.views-story{background:#191d1b;display:flex;justify-content:center;align-items:center;padding:0;overflow:hidden}
+.views-story video{display:block;width:100%;max-height:92svh;object-fit:contain;background:#191d1b}
+.wear-title{font-weight:700;letter-spacing:.06em;font-size:13px;margin:22px 0 6px}
+.lookbook h2 em,#lookbook-title em{font-style:normal}
+.quiz-options-short .quiz-option{min-height:72px;display:flex;align-items:center;justify-content:center;text-align:center}
+.quiz-result-image{background:none!important;border-radius:20px!important;overflow:hidden;max-width:none!important}
+.quiz-result-image img{display:block;width:100%;height:auto!important;aspect-ratio:1/1!important;object-fit:contain;background:#fff;border-radius:20px;transform:none}
+.quiz-disclaimer{font-size:12px;color:var(--muted);line-height:1.5;margin-top:10px}
+.quiz-alternative{margin-top:18px}
+@media (max-width:700px){.quiz-result-image{max-width:285px!important;margin:auto}}
+.social-photo,.social-card:nth-child(n) .social-photo{aspect-ratio:3/4!important}
+.social-photo img{width:100%;height:100%;object-fit:cover}
+.bridal-section{background:#d4e3ef}
+.bridal-collage>img{object-fit:cover;object-position:50% 60%}
+.bridal-sticker{width:205px;height:205px;padding:0!important;display:flex;align-items:center;justify-content:center;text-align:center;font-size:27px!important;line-height:1}
+@media (max-width:700px){.bridal-sticker{width:158px;height:158px;font-size:21px!important;right:-6px}}
+.shop-view{padding-top:96px}
+.shop-intro h1{font-size:clamp(40px,5.2vw,64px)!important;margin:0}
+.shop-intro>div{align-items:flex-end}
+.shop-intro>div>p{max-width:420px;margin:0 0 6px;font-size:14px}
+.shop-help-end{margin:42px 0 0!important;padding:12px 22px!important;display:flex!important;justify-content:center;gap:14px;align-items:center;background:var(--lavender);border-radius:100px}
+.pf-desc p{margin:0 0 10px}.pf-desc .pf-why{margin:0 0 12px;padding-left:18px;display:grid;gap:5px}.pf-desc .pf-why li{line-height:1.45}
+@media (max-width:700px){.shop-view{padding-top:84px}.shop-intro>div{display:block}.shop-intro>div>p{margin-top:10px;font-size:13px}.shop-help-end{border-radius:20px!important;flex-direction:column;gap:6px;text-align:center}}
+
 /* Shopify */
 .swatch.pf-sold{opacity:.35;position:relative}.swatch.pf-sold:after{content:"";position:absolute;left:12%;right:12%;top:50%;height:1.5px;background:#191d1b;transform:rotate(-45deg)}
 button[data-add-modal]:disabled{opacity:.45;cursor:not-allowed}

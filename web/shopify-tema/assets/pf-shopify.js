@@ -11,6 +11,7 @@
     var d = DATA[p.id]; if(!d) return;
     if (typeof d.price === 'number') p.price = Math.round(d.price);
     p.url = d.url;
+    if (d.desc) p.descHtml = d.desc;
     p.vids = p.colors.map(function(c){ return d.variants.find(function(v){return same(v.color,c[0]);}) || null; });
   });
   var vOf = function(id,color){var p=getProduct(id);return p&&p.vids?p.vids[color]:null;};
