@@ -51,35 +51,26 @@
   loadInstagramFeed = function(){};
 
   // Mayoreo, despedidas y equipos: se envía a Ponyflo por el formulario de contacto de Shopify
-  var baseRenderBusiness = renderBusiness;
-  renderBusiness = function(){
-    baseRenderBusiness();
-    var grid = document.querySelector('#business-form .form-grid');
-    if (grid && !document.getElementById('business-email')){
-      var wrap = document.createElement('div');
-      wrap.className = 'full-span';
-      wrap.innerHTML = '<label for="business-email">Tu correo</label><input id="business-email" name="email" type="email" maxlength="180" required autocomplete="email" placeholder="tucorreo@ejemplo.com">'+
-        '<label for="business-phone" style="margin-top:14px">WhatsApp (opcional)</label><input id="business-phone" name="phone" type="tel" maxlength="30" autocomplete="tel" placeholder="10 dígitos">';
-      grid.insertBefore(wrap, grid.firstChild);
-    }
-  };
   var basePrepare = prepareRequest;
   prepareRequest = function(form){
     var fd = new FormData(form);
     var email = String(fd.get('email')||''), phone = String(fd.get('phone')||''), org = String(fd.get('organization')||'');
-    basePrepare(form);
-    var note = document.querySelector('#business-content .draft-note');
-    if (note) note.textContent = 'Enviando tu solicitud…';
+    if (basePrepare(form) === false) return false;
+    var note = document.getElementById('business-send-status');
+    var hasFile = /Archivo adjunto:/.test(requestText);
     var body = new FormData();
     body.append('form_type','contact'); body.append('utf8','✓');
     body.append('contact[email]', email);
     body.append('contact[name]', org);
     body.append('contact[phone]', phone);
-    body.append('contact[body]', requestText.replace('BORRADOR SIN ENVIAR','SOLICITUD DESDE LA WEB')+(phone?'\nWhatsApp: '+phone:''));
+    body.append('contact[body]', requestText);
+    var fail = function(){ if (note) note.textContent = 'No pudimos enviarla desde aquí. Escríbenos a comercial@ponyflo.mx con este resumen y te ayudamos.'; };
     fetch('/contact',{method:'POST',body:body,credentials:'same-origin'}).then(function(r){
       var ok = r.ok && !/challenge/.test(r.url||'');
-      if (note) note.textContent = ok ? 'Listo: tu solicitud llegó a Ponyflo. Te escribimos pronto a '+email+'.' : 'No pudimos enviarla desde aquí. Descárgala y mándala a '+(CONTACT_EMAIL||'nuestro correo')+'.';
-    }).catch(function(){ if (note) note.textContent = 'No pudimos enviarla desde aquí. Descárgala y mándala a '+(CONTACT_EMAIL||'nuestro correo')+'.'; });
+      if (!ok) return fail();
+      if (note) note.textContent = '¡Listo! Recibimos tu solicitud y te escribimos pronto a '+email+(phone?' o por WhatsApp':'')+'.' + (hasFile ? ' Tu archivo todavía no viaja con el formulario: mándalo a comercial@ponyflo.mx.' : '');
+    }).catch(fail);
+    return true;
   };
 
   // Textos de la tienda real y colores agotados
